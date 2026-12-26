@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LedgerLens - Freelancer Cash Runway & Tax Reserve Modeling Engine by Project 365 Studio">
+  <title>LedgerLens — Freelance Cash Runway & Tax Reserve Engine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-container">
+      <div class="brand-block">
+        <span class="brand-sub">PROJECT 365 STUDIO</span>
+        <h1 class="brand-title">LEDGERLENS <span class="ver-tag">v2.4</span></h1>
+      </div>
+      <nav class="header-controls" aria-label="Global controls">
+        <button id="btn-preset-toggle" class="btn btn-secondary" type="button" aria-haspopup="true">Presets ▾</button>
+        <div id="preset-dropdown" class="dropdown-menu hidden" role="menu">
+          <button type="button" data-preset="baseline" class="preset-opt">Baseline Freelancer</button>
+          <button type="button" data-preset="dry-spell" class="preset-opt">Dry Spell Emergency</button>
+          <button type="button" data-preset="enterprise" class="preset-opt">Big Enterprise Payoff</button>
+          <button type="button" data-preset="tax-surge" class="preset-opt">Quarterly Tax Season</button>
+        </div>
+        <button id="btn-share-url" class="btn btn-secondary" type="button" title="Copy Shareable URL State">Share URL</button>
+        <button id="btn-export-csv" class="btn btn-secondary" type="button">Export CSV</button>
+        <button id="btn-export-json" class="btn btn-secondary" type="button">Export JSON</button>
+        <label for="import-file-input" class="btn btn-secondary label-button">Import Data</label>
+        <input type="file" id="import-file-input" accept=".json,.csv" class="visually-hidden">
+        <button id="btn-reset-data" class="btn btn-danger" type="button">Reset</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-container" role="main">
+    <!-- Hero Section with Visual Artwork -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="editorial-kicker">SWISS EDITORIAL MONOLITH // FINANCIAL FORECASTING</span>
+          <h2 class="hero-heading">IRREGULAR INVOICE & TAX RESERVE RADAR</h2>
+          <p class="hero-description">
+            Stop guessing your true financial runway. LedgerLens separates locked tax liabilities from net available cash so freelancers and consultants never get surprised by quarterly tax deadlines or delayed payments.
+          </p>
+        </div>
+        <div class="hero-artwork-container">
+          <img src="./assets/visuals/hero-artwork.svg" alt="Abstract architectural diagram representing tax reserve balance scales and dynamic cash flow vectors" class="hero-artwork">
+        </div>
+      </div>
+    </section>
+
+    <!-- Parameters & Live KPI Bar -->
+    <section class="dashboard-grid" aria-label="Financial Parameters">
+      <div class="card control-panel">
+        <h3 class="card-title">BASE PARAMETERS</h3>
+        <div class="form-group">
+          <label for="input-cash-balance">Current Bank Balance ($)</label>
+          <input type="number" id="input-cash-balance" value="18500" step="250" min="0">
+        </div>
+        <div class="form-group">
+          <label for="input-monthly-burn">Monthly Burn Rate / Overhead ($)</label>
+          <input type="number" id="input-monthly-burn" value="4200" step="100" min="100">
+        </div>
+        <div class="form-group">
+          <label for="input-tax-rate">Default Tax Reserve Rate (%)</label>
+          <div class="slider-input-group">
+            <input type="range" id="slider-tax-rate" min="10" max="45" value="30" step="1">
+            <input type="number" id="input-tax-rate" value="30" min="10" max="45" step="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="select-late-risk">Late Payment Delay Buffer</label>
+          <select id="select-late-risk">
+            <option value="0">Exact Due Dates (Optimistic)</option>
+            <option value="30" selected>+30 Days Delay (Standard Risk)</option>
+            <option value="60">+60 Days Delay (Conservative)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card kpi-panel">
+        <h3 class="card-title">REAL-TIME SOLVENCY METRICS</h3>
+        <div class="kpi-grid">
+          <div class="kpi-box highlight-blue">
+            <span class="kpi-label">NET LIQUID CASH</span>
+            <span class="kpi-value" id="kpi-net-cash">$0</span>
+            <span class="kpi-sub">Bank Cash minus Tax Quarantined</span>
+          </div>
+          <div class="kpi-box highlight-red">
+            <span class="kpi-label">TAX RESERVE NEEDED</span>
+            <span class="kpi-value" id="kpi-tax-reserve">$0</span>
+            <span class="kpi-sub">Quarantine for Quarterly Taxes</span>
+          </div>
+          <div class="kpi-box highlight-green">
+            <span class="kpi-label">SAFE RUNWAY</span>
+            <span class="kpi-value" id="kpi-safe-runway">0.0 Mos</span>
+            <span class="kpi-sub">Based on Net Liquid Cash</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">RISK-ADJUSTED RUNWAY</span>
+            <span class="kpi-value" id="kpi-risk-runway">0.0 Mos</span>
+            <span class="kpi-sub">Accounting for Late Receivables</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12-Month Forecast Canvas Visualization -->
+    <section class="card chart-section" aria-label="12-Month Projection Chart">
+      <div class="chart-header">
+        <div>
+          <h3 class="card-title">12-MONTH CASH FLOW & TAX FORECAST CANVAS</h3>
+          <span class="chart-sub">Dynamic simulation of cash balance over time versus quarterly tax reserve thresholds.</span>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-color color-nominal"></span> Nominal Cash</span>
+          <span class="legend-item"><span class="legend-color color-risk"></span> Delayed Risk Line</span>
+          <span class="legend-item"><span class="legend-color color-tax"></span> Tax Liability Threshold</span>
+        </div>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="runway-chart" width="1000" height="360" aria-label="Cash runway timeline graph showing projected monthly cash balance" role="img"></canvas>
+        <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+      </div>
+    </section>
+
+    <!-- Invoice Ledger Grid -->
+    <section class="card ledger-section" aria-label="Invoice Ledger">
+      <div class="ledger-header">
+        <h3 class="card-title">INVOICE & RECEIVABLES LEDGER</h3>
+        <div class="ledger-actions">
+          <div class="filter-group">
+            <button type="button" class="btn-filter active" data-filter="all">All</button>
+            <button type="button" class="btn-filter" data-filter="pending">Pending</button>
+            <button type="button" class="btn-filter" data-filter="paid">Paid</button>
+            <button type="button" class="btn-filter" data-filter="overdue">Overdue</button>
+          </div>
+          <button id="btn-add-invoice-toggle" class="btn btn-primary" type="button">+ New Invoice (Alt+N)</button>
+        </div>
+      </div>
+
+      <!-- Add / Edit Invoice Form -->
+      <form id="invoice-form" class="invoice-form hidden" aria-label="Add Invoice Form">
+        <input type="hidden" id="form-invoice-id">
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="form-client">Client Name</label>
+            <input type="text" id="form-client" placeholder="Acme Corp / Tech Studio" required>
+          </div>
+          <div class="form-group flex-1">
+            <label for="form-amount">Amount ($)</label>
+            <input type="number" id="form-amount" min="1" step="50" required>
+          </div>
+          <div class="form-group flex-1">
+            <label for="form-issue-date">Issue Date</label>
+            <input type="date" id="form-issue-date" required>
+          </div>
+          <div class="form-group flex-1">
+            <label for="form-due-date">Due Date</label>
+            <input type="date" id="form-due-date" required>
+          </div>
+          <div class="form-group flex-1">
+            <label for="form-status">Status</label>
+            <select id="form-status">
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+              <option value="overdue">Overdue</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Invoice</button>
+          <button type="button" id="btn-cancel-form" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+
+      <div class="table-responsive">
+        <table class="ledger-table" id="ledger-table">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Amount</th>
+              <th>Issue Date</th>
+              <th>Due Date</th>
+              <th>Tax Hold</th>
+              <th>Status</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody">
+            <!-- Dynamic rows inserted by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Next Tax Quarter Advisory & Insights -->
+    <section class="dashboard-grid bottom-grid">
+      <div class="card advice-card">
+        <h3 class="card-title">QUARTERLY TAX CALENDAR RADAR</h3>
+        <div id="tax-calendar-content" class="calendar-radar-body">
+          <!-- Dynamic quarterly estimate -->
+        </div>
+      </div>
+      <div class="card shortcuts-card">
+        <h3 class="card-title">KEYBOARD NAVIGATION & SHORTCUTS</h3>
+        <ul class="shortcut-list">
+          <li><kbd>Alt</kbd> + <kbd>N</kbd> — Open New Invoice Form</li>
+          <li><kbd>Alt</kbd> + <kbd>E</kbd> — Quick Export CSV</li>
+          <li><kbd>Alt</kbd> + <kbd>P</kbd> — Cycle Scenario Presets</li>
+          <li><kbd>Esc</kbd> — Close Modal / Hide Form</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <strong>LedgerLens</strong> — Project 365 Studio Architectural Series
+      </div>
+      <div class="footer-note">
+        Clean Vanilla JS Engine. 100% Client-Side Privacy. Zero Third-Party Tracking.
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
