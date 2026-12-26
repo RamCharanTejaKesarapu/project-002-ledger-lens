@@ -29,7 +29,10 @@
   padding: 0;
 }
 
+html,
 body {
+  max-width: 100%;
+  overflow-x: clip;
   background-color: var(--bg-color);
   color: var(--text-main);
   font-family: var(--font-sans);
@@ -606,10 +609,51 @@ kbd {
 }
 
 /* Media Queries */
+.hero-grid > *,
+.dashboard-grid > *,
+.kpi-grid > *,
+.card,
+.hero-section {
+  min-width: 0;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="date"],
+select,
+canvas#runway-chart {
+  max-width: 100%;
+}
+
 @media (max-width: 1024px) {
   .dashboard-grid,
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    position: static;
+    padding: 12px 16px;
+  }
+
+  .app-container {
+    padding: 0 12px;
+    gap: 16px;
+  }
+
+  .card,
+  .hero-section {
+    padding: 16px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-group {
+    flex-wrap: wrap;
   }
 }
 
